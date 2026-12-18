@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коректор — детективна новела</title>
+<meta name="claude:search" content="Інтерактивна візуальна новела-детектив «Коректор» для підготовки до НМТ з української мови. Гравець-стажер редакції розслідує зникнення редакторки, а кожен вибір у сюжеті — це тестове завдання на правопис прислівників. Намальовані персонажі, вікно діалогу, докази, кілька фіналів у фіолетово-салатовій гамі.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#8B1FE3;--pd:#5A10A8;--lime:#DDFF2E;--lav:#F4ECFF;--ink:#1A1033;--night:#12052A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 30%,#2B0B5A,#0C031C);color:#fff;font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#game{position:relative;width:min(100vw,500px);height:100dvh;margin:0 auto;overflow:hidden;background:var(--night);box-shadow:0 0 80px rgba(139,31,227,.35)}
+#bg,#bg svg{position:absolute;inset:0;width:100%;height:100%}
+#bg svg{transition:opacity .5s}
+.blink{animation:bl 2.4s infinite steps(1)}.blink.b2{animation-duration:3.1s}.blink.b3{animation-duration:1.7s}
+@keyframes bl{50%{opacity:.25}}
+.dust{animation:dust 9s linear infinite}@keyframes dust{to{transform:translateY(-120px)}}
+#chars{position:absolute;inset:0;pointer-events:none}
+.ch{position:absolute;bottom:-2%;height:84%;aspect-ratio:300/640;transform:translateX(-50%);transition:left .45s ease,opacity .4s,filter .3s,transform .3s}
+.ch svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.ch.dim{filter:brightness(.55) saturate(.7);transform:translateX(-50%) scale(.96)}
+.ch.in{opacity:0;transform:translateX(-50%) translateY(20px)}
+.ch.video{bottom:36%;height:34%;aspect-ratio:200/260}
+.ch.video::before{content:"";position:absolute;inset:-6% -10% -4%;border:5px solid #20113D;border-radius:18px;background:linear-gradient(#1B2C4F,#0E1730);z-index:-1;box-shadow:0 0 0 3px var(--p)}
+.ch.video::after{content:"● REC";position:absolute;top:-2%;left:-6%;font:800 12px Montserrat;color:#FF5A6E;letter-spacing:1px}
+.ch.video svg{filter:saturate(.8) contrast(1.05);-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
+</style>
+<div id="game">
+  <div id="bg"></div>
+  <div id="chars"></div>
+
+<style>
+#hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;z-index:5;background:linear-gradient(rgba(10,3,24,.75),transparent)}
+#hud img{height:20px}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;backdrop-filter:blur(6px)}
+#clueBtn{min-height:36px}
+#clueBtn b{color:var(--lime)}
+#chap{font-size:12px;font-weight:600;opacity:.85;text-align:center;flex:1}
+</style>
+  <div id="hud" hidden>
+    <img id="logo" alt="znohub" src="data:image/png;base64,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">
+    <div id="chap"></div>
+    <button class="chip" id="clueBtn" aria-label="Блокнот доказів">🔍 <b id="clueN">0</b>/12</button>
+  </div>
+
+<style>
+#box{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:26%;background:rgba(18,6,40,.9);border:2px solid rgba(199,155,255,.45);border-radius:20px;padding:26px 18px 16px;z-index:4;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
+#name{position:absolute;top:-16px;left:16px;background:var(--lime);color:var(--ink);font-weight:800;font-size:14px;padding:5px 16px;border-radius:20px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#name:empty{display:none}
+#text{font-size:16.5px;line-height:1.5;min-height:4.5em}
+#box.nar #text{font-style:italic;color:#E6DAFF}
+#box.paper{background:#F6F0E2;color:#2A1F14;border-color:#D8C8A6}
+#box.paper #text{font-family:"Courier New",monospace;font-size:15px;color:#2A1F14;font-style:normal}
+#box.paper #name{background:#2A1F14;color:#F6F0E2}
+#tap{position:absolute;right:16px;bottom:10px;font-size:12px;opacity:.6;animation:tp 1.4s infinite}
+@keyframes tp{50%{transform:translateY(3px)}}
+#box.paper #tap{color:#2A1F14}
+</style>
+  <div id="box" hidden role="button" tabindex="0" aria-live="polite">
+    <div id="name"></div>
+    <div id="text"></div>
+    <div id="tap">▼ далі</div>
+  </div>
+
+<style>
+#panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;z-index:6;padding:16px 12px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(12,3,28,.96) 12%)}
+.qcard{background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.qcard .src{display:inline-block;background:var(--lime);font-weight:800;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.qcard .ctx{font-size:13.5px;color:#5A4A80;font-style:italic;margin:0 0 6px}
+.qcard .q{font-weight:800;font-size:16.5px;line-height:1.35;margin:0}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;min-height:52px;transition:background .2s,transform .15s}
+.opt:hover{background:rgba(255,255,255,.18)}.opt:active{transform:scale(.98)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--p);font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt span{font-weight:600;font-size:15px;line-height:1.35}
+.choiceQ{background:rgba(139,31,227,.9);border-radius:16px;padding:12px 16px;font-weight:700;margin-bottom:6px}
+.opt.story{border-color:var(--lime)}
+.opt.story .l{background:var(--lime);color:var(--ink)}
+</style>
+  <div id="panel" hidden></div>
+
+<style>
+.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,2,20,.72);backdrop-filter:blur(4px)}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:20px;width:100%;max-height:90%;overflow-y:auto;box-shadow:0 14px 0 rgba(0,0,0,.3)}
+.card h3{margin:0 0 6px;font:900 26px/1.05 "Roboto Condensed",sans-serif;text-transform:uppercase}
+.card .tag{display:inline-block;font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.good .tag{background:var(--lime)}.bad .tag{background:#FFD6E0;color:#B01848}
+.good h3{color:var(--p)}.bad h3{color:#B01848}
+.card .ans{background:var(--lav);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.card .ans small{display:block;font-weight:600;color:#6B5A90;font-size:12px}
+.card p{margin:6px 0;font-size:14.5px;line-height:1.5}
+.card .clue{display:flex;gap:10px;align-items:center;background:#1A1033;color:#fff;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700;font-size:14px}
+.btn{display:block;width:100%;margin-top:14px;background:var(--p);color:#fff;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:16px;min-height:50px;box-shadow:0 6px 0 var(--pd)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pd)}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:0 6px 0 #9DB800}
+#chapCard{flex-direction:column;text-align:center;background:linear-gradient(160deg,#7A16D6,#3B0A85);cursor:pointer}
+#chapCard .n{font-weight:800;color:var(--lime);letter-spacing:2px;font-size:14px}
+#chapCard h2{font:900 46px/1 "Roboto Condensed",sans-serif;text-transform:uppercase;margin:10px 0 14px}
+#chapCard p{max-width:320px;opacity:.9;margin:0 0 30px}
+#chapCard small{opacity:.6;font-size:12px}
+#notes ul{list-style:none;padding:0;margin:10px 0 0}
+#notes li{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--lav);margin:6px 0;font-weight:600;font-size:14px}
+#notes li.miss{background:#F2F0F5;color:#9A93A8}
+</style>
+  <div id="cardOv" class="ov" hidden><div class="card" id="card"></div></div>
+  <div id="chapCard" class="ov" hidden role="button" tabindex="0"><div class="n" id="chN"></div><h2 id="chT"></h2><p id="chP"></p><small>торкнись, щоб продовжити</small></div>
+  <div id="notesOv" class="ov" hidden><div class="card" id="notes"><h3 style="color:var(--p)">Блокнот доказів</h3><ul id="noteList"></ul><button class="btn" id="noteClose">Закрити</button></div></div>
+
+<style>
+#start{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,3,28,.15),rgba(12,3,28,.6) 40%,#12052A 72%)}
+#start .art{position:absolute;left:0;right:0;top:3%;height:62%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#start .art svg{height:100%;width:auto;margin:0 -9%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+#start .art svg:first-child,#start .art svg:last-child{height:86%;filter:brightness(.6) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+#start img{height:22px;position:absolute;top:calc(16px + env(safe-area-inset-top));left:20px}
+#start .kick{color:var(--lime);font-weight:800;font-size:13px;letter-spacing:1px;position:relative}
+#start h1{font:900 64px/0.95 "Roboto Condensed",sans-serif;margin:6px 0 8px;text-transform:uppercase;position:relative}
+#start p{margin:0 0 16px;color:#E6DAFF;font-size:15px;position:relative}
+#start label{font-weight:700;font-size:13px;position:relative}
+#pname{width:100%;margin:6px 0 4px;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 16px Montserrat;position:relative}
+#start .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative}
+#start .meta span{font-size:12px;font-weight:700;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:20px}
+</style>
+  <div id="start">
+    <div class="art" id="startArt"></div>
+    <img alt="znohub" src="data:image/png;base64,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">
+    <div class="kick">ДЕТЕКТИВНА НОВЕЛА · ПРИСЛІВНИК</div>
+    <h1>Коректор</h1>
+    <p>Головна редакторка зникла. Єдина зачіпка — листи від анонімного Коректора, у яких ховаються помилки. Кожна правильна відповідь — новий доказ.</p>
+    <label for="pname">Як тебе звати?</label>
+    <input id="pname" maxlength="18" placeholder="Твоє ім'я" autocomplete="off">
+    <button class="btn lime" id="go">Почати розслідування</button>
+    <div class="meta"><span>4 розділи</span><span>12 завдань з НМТ</span><span>3 фінали</span></div>
+  </div>
+
+<style>
+#end{position:absolute;inset:0;z-index:12;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,3,28,.2),#12052A 45%)}
+#end .kick{color:var(--lime);font-weight:800;font-size:13px;letter-spacing:1px;margin-top:38vh}
+#end h2{font:900 48px/0.95 "Roboto Condensed",sans-serif;text-transform:uppercase;margin:6px 0 10px}
+#end p{color:#E6DAFF;margin:0 0 14px}
+.score{display:flex;gap:10px;margin:14px 0}
+.score div{flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:12px;text-align:center}
+.score b{display:block;font:900 34px "Roboto Condensed",sans-serif;color:var(--lime)}
+.score span{font-size:12px;font-weight:600;opacity:.8}
+#endList{list-style:none;padding:0;margin:0}
+#endList li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);margin:5px 0;font-size:14px}
+#endList li b{flex:none}
+</style>
+  <div id="end" hidden></div>
+</div>
+
+<script>
+{
+const LOGO='data:image/png;base64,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';
+
+/* ================= CHARACTERS ================= */
+const C={
+  marta:{name:'Марта',skin:'#F4CFB4',sh:'#D9A88A',hair:'#2A1C24',hl:'#5A3A4A',iris:'#6B4630',lip:'#C0425A',f:1},
+  dan:{name:'Дан',skin:'#DDA781',sh:'#B98260',hair:'#3A2A20',hl:'#6A4E3A',iris:'#4E6E3C',lip:'#A8685A',f:0},
+  oleg:{name:'Олег Степанович',skin:'#EECDB0',sh:'#CFA584',hair:'#C9C5D2',hl:'#F2F0F6',iris:'#4E6E92',lip:'#B07868',f:0},
+  irina:{name:'Ірина Вольська',skin:'#F2CBAE',sh:'#D5A487',hair:'#8E3E22',hl:'#C46A3E',iris:'#6E4A26',lip:'#B8465A',f:1},
+};
+const g2=(id,a,b,x2=1,y2=0)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function eye(c,x,e,flip,k){
+  const y=106,d=flip?-1:1,skf=`url(#${k.replace(/-e[lr]$/,"-sk")})`,ox=x-11*d,ix=x+11*d,w=c.f?3:2.6,ink='#24161A';
+  const wing=c.f?`<path d="M${ox} ${y+.5} l${-4*d} -2.6" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`:'';
+  if(e==='smile')return `<path d="M${ox} ${y+1} Q${x} ${y-8} ${ix} ${y+1}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/>`+wing;
+  const op=e==='surprised'?18:15, lo=e==='surprised'?11:9, tx=x-1.5*d;
+  const al=`M${ox} ${y+.5} Q${tx} ${y-op} ${ix} ${y+.5} Q${x} ${y+lo} ${ox} ${y+.5}Z`;
+  let s=`<clipPath id="${k}"><path d="${al}"/></clipPath><path d="${al}" fill="#FDFBFA"/>
+  <g clip-path="url(#${k})"><circle cx="${x}" cy="${y-.5}" r="${e==='surprised'?5:6.3}" fill="${c.iris}"/><circle cx="${x}" cy="${y-.5}" r="2.7" fill="#140C10"/><circle cx="${x+2}" cy="${y-2.8}" r="1.8" fill="#fff"/></g>
+  <path d="M${ox} ${y+.5} Q${x} ${y+lo} ${ix} ${y+.5}" fill="none" stroke="rgba(60,30,30,.28)" stroke-width="1"/>`;
+  let lid=`M${ox} ${y+.5} Q${tx} ${y-op} ${ix} ${y+.5}`;
+  if(e==='angry'){s+=`<path d="M${x-14*d} ${y-15} L${x+13*d} ${y-15} L${x+13*d} ${y-1.5} L${x-14*d} ${y-5}Z" fill="${skf}"/>`;lid=`M${ox} ${y-4.2} L${ix} ${y-1.5}`;}
+  if(e==='worried'){s+=`<path d="M${x-14*d} ${y-15} L${x+13*d} ${y-15} L${x+13*d} ${y-5} L${x-14*d} ${y-3}Z" fill="${skf}"/>`;lid=`M${ox} ${y-2.5} L${ix} ${y-4.6}`;}
+  return s+`<path d="${lid}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/>`+wing;
+}
+function brow(c,x,e,flip){
+  const col=c===C.oleg?'#9A95A6':c.hair,y=91;
+  const t={neutral:[0,0],smile:[-2,-2],angry:[5,-2],worried:[-5,3],surprised:[-6,-6]}[e]||[0,0];
+  const ix=flip?x-12:x+12, ox=flip?x+14:x-14, iy=y+t[0], oy=y+t[1]+1, top=Math.min(iy,oy)-5, th=c.f?2.6:4.2;
+  return `<path d="M${ox} ${oy} Q${x} ${top} ${ix} ${iy} L${ix} ${iy+th} Q${x} ${top+th+.5} ${ox} ${oy+1.6}Z" fill="${col}"/>`;
+}
+function mouthP(c,e){
+  const L=c.lip;
+  switch(e){
+    case 'smile':return `<path d="M137 137 Q150 152 163 137 Q150 141 137 137Z" fill="#6E2330"/><path d="M139 138 Q150 142 161 138 L160 141 Q150 144 140 141Z" fill="#fff"/><path d="M135 136 Q137 134 139 137 M165 136 Q163 134 161 137" stroke="${c.sh}" stroke-width="1.6" fill="none"/>`;
+    case 'surprised':return `<ellipse cx="150" cy="141" rx="6" ry="7.5" fill="#6E2330"/><ellipse cx="150" cy="141" rx="6" ry="7.5" fill="none" stroke="${L}" stroke-width="2"/>`;
+    case 'angry':return `<path d="M140 142 Q150 137 160 142" stroke="${L}" stroke-width="${c.f?4:3}" fill="none" stroke-linecap="round"/>`;
+    case 'worried':return `<path d="M141 142 Q146 139 150 141 Q155 143 159 140" stroke="${L}" stroke-width="${c.f?4:3}" fill="none" stroke-linecap="round"/>`;
+    default:return c.f?`<path d="M140 139 Q145 136 150 137.5 Q155 136 160 139 Q150 141 140 139Z" fill="${L}"/><path d="M141 139.5 Q150 146 159 139.5 Q150 141.5 141 139.5Z" fill="${L}" opacity=".85"/><path d="M144 142.5 Q150 144 155 142.5" stroke="#fff" stroke-width="1.2" opacity=".5" fill="none"/>`
+      :`<path d="M141 139 Q150 142 159 139" stroke="${L}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M145 145 Q150 146.5 155 145" stroke="${c.sh}" stroke-width="1.6" fill="none"/>`;
+  }
+}
+function head(c,e,id){
+  const sk=id+'-sk';
+  return `<defs><linearGradient id="${sk}" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="196" y2="0"><stop offset="0" stop-color="${c.skin}"/><stop offset="1" stop-color="${c.sh}"/></linearGradient></defs>
+  <path d="M136 150 L136 196 Q150 204 164 196 L164 150Z" fill="${c.sh}"/>
+  <path d="M106 104 Q100 102 101 112 Q102 124 110 126Z M194 104 Q200 102 199 112 Q198 124 190 126Z" fill="${c.skin}"/>
+  <path d="M108 98 C108 62 126 44 150 44 C174 44 192 62 192 98 C192 128 180 152 150 162 C120 152 108 128 108 98Z" fill="url(#${sk})"/>
+  <path d="M192 98 C192 128 180 152 150 162 C166 150 178 130 180 104Z" fill="${c.sh}" opacity=".55"/>
+  <g transform="translate(132 104) scale(1.22) translate(-132 -104)">${eye(c,132,e,false,id+'-el')}</g><g transform="translate(168 104) scale(1.22) translate(-168 -104)">${eye(c,168,e,true,id+'-er')}</g>
+  ${brow(c,132,e,false)}${brow(c,168,e,true)}
+  <path d="M152 106 Q148 120 147 124 Q150 128 156 125" fill="none" stroke="${c.sh}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M146 127 Q150 129 154 127" stroke="rgba(120,60,40,.35)" stroke-width="1.6" fill="none"/>
+  ${c.f?`<ellipse cx="124" cy="124" rx="9" ry="5" fill="#FF7E8E" opacity=".22"/><ellipse cx="176" cy="124" rx="9" ry="5" fill="#FF7E8E" opacity=".22"/>`:''}
+  ${mouthP(c,e)}`;
+}
+const BODY={
+  marta:(c,id)=>`<defs>${g2(id+'-j','#3A3442','#17141D')}${g2(id+'-p','#5E78B4','#3A4F82')}</defs>
+    <path d="M64 640 L72 470 L78 396 H222 L228 470 L236 640 H162 L152 500 H148 L138 640Z" fill="url(#${id}-p)"/>
+    <path d="M150 500 V640 M100 420 Q110 520 104 640" stroke="#2E3F6A" stroke-width="3" fill="none" opacity=".6"/>
+    <rect x="76" y="392" width="148" height="14" rx="4" fill="#3A2A22"/><rect x="142" y="390" width="16" height="18" rx="3" fill="#D8B45A"/>
+    <path d="M150 190 C120 190 92 194 76 208 C64 218 60 240 60 266 L74 400 H226 L240 266 C240 240 236 218 224 208 C208 194 180 190 150 190Z" fill="#F6F2F8"/>
+    <path d="M128 192 Q150 214 172 192" fill="${c.skin}"/>
+    <path d="M60 266 C60 240 64 218 76 208 C90 196 112 191 126 190 L150 300 L128 402 H74Z" fill="url(#${id}-j)"/><path d="M240 266 C240 240 236 218 224 208 C210 196 188 191 174 190 L150 300 L172 402 H226Z" fill="url(#${id}-j)"/>
+    <path d="M126 190 L150 300 L136 236Z M174 190 L150 300 L164 236Z" fill="#4A4454"/>
+    <path d="M78 214 C58 240 50 300 66 336 L96 384 L110 372 L86 330 C80 300 84 270 92 246Z" fill="url(#${id}-j)"/>
+    <ellipse cx="104" cy="384" rx="13" ry="11" fill="${c.skin}"/>
+    <path d="M222 214 C238 250 244 320 240 380 L236 420 L222 420 L222 380 C224 320 218 270 212 246Z" fill="url(#${id}-j)"/>
+    <path d="M222 418 Q218 440 228 446 Q240 442 238 418Z" fill="${c.skin}"/>
+    <path d="M94 250 Q100 300 96 340 M206 250 Q200 300 204 340" stroke="#000" stroke-width="2" opacity=".25" fill="none"/>`,
+  dan:(c,id)=>`<defs>${g2(id+'-h','#7A45D6','#4A2195')}${g2(id+'-p','#4A5A7A','#2C3650')}</defs>
+    <path d="M66 640 L72 470 L78 400 H222 L228 470 L234 640 H162 L152 510 H148 L138 640Z" fill="url(#${id}-p)"/>
+    <path d="M150 190 C116 190 88 196 72 212 C58 226 56 250 58 280 L66 420 Q150 436 234 420 L242 280 C244 250 242 226 228 212 C212 196 184 190 150 190Z" fill="url(#${id}-h)"/>
+    <path d="M104 196 Q150 236 196 196 Q186 182 150 180 Q114 182 104 196Z" fill="#3E1A80"/>
+    <path d="M140 222 L136 282 M160 222 L164 282" stroke="#DDFF2E" stroke-width="4" stroke-linecap="round"/><circle cx="136" cy="286" r="4" fill="#DDFF2E"/><circle cx="164" cy="286" r="4" fill="#DDFF2E"/>
+    <path d="M94 330 H206 L198 398 H102Z" fill="#3E1A80" opacity=".8"/>
+    <path d="M74 216 C56 250 52 310 66 350 L96 372 L112 352 L92 330 C84 300 86 268 94 244Z M226 216 C244 250 248 310 234 350 L204 372 L188 352 L208 330 C216 300 214 268 206 244Z" fill="url(#${id}-h)"/>
+    <path d="M100 196 Q150 232 200 196" fill="none" stroke="#2A2A33" stroke-width="9" stroke-linecap="round"/>
+    <rect x="84" y="178" width="26" height="36" rx="11" fill="#DDFF2E"/><rect x="190" y="178" width="26" height="36" rx="11" fill="#DDFF2E"/>
+    <path d="M150 400 V430" stroke="#2A1260" stroke-width="2" opacity=".5"/>`,
+  oleg:(c,id)=>`<defs>${g2(id+'-c','#7C7788','#4E4A5A')}</defs>
+    <path d="M70 640 L74 400 H226 L230 640Z" fill="#3A3644"/>
+    <path d="M150 190 C118 190 90 194 74 208 C60 220 56 244 56 270 L60 640 H240 L244 270 C244 244 240 220 226 208 C210 194 182 190 150 190Z" fill="url(#${id}-c)"/>
+    <path d="M128 192 L150 250 L172 192 Q150 204 128 192Z" fill="#F1EDF5"/><path d="M145 206 H155 L158 262 L150 274 L142 262Z" fill="#6A2E4A"/>
+    <path d="M58 270 C58 240 64 220 78 208 C92 198 112 193 124 192 L150 280 L120 640 H60Z" fill="url(#${id}-c)"/><path d="M242 270 C242 240 236 220 222 208 C208 198 188 193 176 192 L150 280 L180 640 H240Z" fill="url(#${id}-c)"/>
+    <path d="M124 192 L150 280 L134 226Z M176 192 L150 280 L166 226Z" fill="#8E899A"/>
+    <path d="M104 196 Q150 230 196 196 Q186 180 150 178 Q114 180 104 196Z" fill="#B88BE8"/><path d="M178 214 L190 300 L172 302 L166 222Z" fill="#B88BE8"/>
+    <path d="M76 214 C58 252 56 330 60 410 L66 440 L86 440 L86 400 C84 330 88 280 96 246Z M224 214 C242 252 244 330 240 410 L234 440 L214 440 L214 400 C216 330 212 280 204 246Z" fill="url(#${id}-c)"/>
+    <ellipse cx="76" cy="448" rx="12" ry="14" fill="${c.skin}"/><ellipse cx="224" cy="448" rx="12" ry="14" fill="${c.skin}"/>
+    <circle cx="186" cy="340" r="5" fill="#2E2A36"/><circle cx="186" cy="390" r="5" fill="#2E2A36"/><path d="M196 420 H226" stroke="#2E2A36" stroke-width="3"/>`,
+  irina:(c,id)=>`<defs>${g2(id+'-b','#2E3E70','#1A2448')}${g2(id+'-t','#3A3644','#24202C')}</defs>
+    <path d="M66 640 L72 470 L78 396 H222 L228 470 L234 640 H162 L152 500 H148 L138 640Z" fill="url(#${id}-t)"/>
+    <path d="M150 190 C120 190 92 194 76 208 C64 218 60 240 60 266 L72 404 H228 L240 266 C240 240 236 218 224 208 C208 194 180 190 150 190Z" fill="#F8F4FA"/>
+    <path d="M132 192 Q150 220 168 192" fill="${c.skin}"/><circle cx="150" cy="222" r="5" fill="#DDFF2E"/>
+    <path d="M60 266 C60 240 64 218 76 208 C90 196 112 191 128 190 L150 320 L132 410 H70Z" fill="url(#${id}-b)"/><path d="M240 266 C240 240 236 218 224 208 C210 196 188 191 172 190 L150 320 L168 410 H230Z" fill="url(#${id}-b)"/>
+    <path d="M128 190 L150 320 L138 240Z M172 190 L150 320 L162 240Z" fill="#3E5090"/>
+    <path d="M78 214 C58 240 50 300 66 336 L96 384 L110 372 L86 330 C80 300 84 270 92 246Z M222 214 C242 240 250 300 234 336 L204 384 L190 372 L214 330 C220 300 216 270 208 246Z" fill="url(#${id}-b)"/>
+    <ellipse cx="104" cy="384" rx="13" ry="11" fill="${c.skin}"/><ellipse cx="196" cy="384" rx="13" ry="11" fill="${c.skin}"/>`,
+};
+const HAIR={
+  marta:[(c,id)=>`<defs>${g2(id+'-hr',c.hl,c.hair,.6,1)}</defs><path d="M104 104 C96 50 124 32 152 32 C182 32 206 52 198 104 L202 168 Q188 176 178 166 L180 116 L120 116 L122 166 Q110 176 98 168Z" fill="url(#${id}-hr)"/>`,
+         (c,id)=>`<path d="M106 100 C104 58 126 40 152 40 C180 40 198 58 196 100 C186 76 170 64 148 66 C138 78 124 90 106 100Z" fill="url(#${id}-hr)"/><path d="M150 44 C140 60 130 72 112 86" stroke="${c.hl}" stroke-width="3" fill="none" opacity=".6"/><path d="M170 52 Q186 66 190 90" stroke="${c.hl}" stroke-width="3" fill="none" opacity=".5"/><circle cx="104" cy="128" r="3.5" fill="#DDFF2E"/><circle cx="196" cy="128" r="3.5" fill="#DDFF2E"/>`],
+  dan:[(c,id)=>`<defs>${g2(id+'-hr',c.hl,c.hair,.6,1)}</defs><path d="M106 102 C100 58 124 38 150 38 C178 38 202 58 194 102 L190 80 L110 80Z" fill="url(#${id}-hr)"/>`,
+       (c,id)=>`<path d="M102 100 C94 64 112 30 144 28 C156 18 186 22 196 44 C208 58 204 86 198 100 C192 84 186 74 174 66 C170 78 156 82 140 76 C138 86 120 90 102 100Z" fill="url(#${id}-hr)"/><path d="M118 40 Q128 26 142 30 M186 36 Q200 48 200 66" stroke="${c.hair}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M146 36 Q138 50 128 70 M164 38 Q172 50 168 64 M182 44 Q194 60 194 80" stroke="${c.hl}" stroke-width="2.6" fill="none" opacity=".7"/>`],
+  oleg:[(c,id)=>`<defs>${g2(id+'-hr',c.hl,c.hair,.6,1)}</defs><path d="M106 118 C100 82 108 62 124 54 L120 90 L110 124Z M194 118 C200 82 192 62 176 54 L180 90 L190 124Z" fill="url(#${id}-hr)"/>`,
+        (c,id)=>`<path d="M122 58 Q150 42 178 58 Q164 52 150 53 Q136 52 122 58Z" fill="${c.hair}" opacity=".9"/>
+        <path d="M112 124 C116 158 132 168 150 168 C168 168 184 158 188 124 C180 140 166 146 150 146 C134 146 120 140 112 124Z" fill="url(#${id}-hr)"/>
+        <path d="M134 132 Q150 126 166 132 Q150 136 134 132Z" fill="${c.hair}"/>
+        <rect x="117" y="96" width="30" height="22" rx="9" fill="rgba(255,255,255,.14)" stroke="#3A3340" stroke-width="3"/><rect x="153" y="96" width="30" height="22" rx="9" fill="rgba(255,255,255,.14)" stroke="#3A3340" stroke-width="3"/><path d="M147 104 Q150 101 153 104 M117 102 L106 100 M183 102 L194 100" stroke="#3A3340" stroke-width="3" fill="none"/>`],
+  irina:[(c,id)=>`<defs>${g2(id+'-hr',c.hl,c.hair,.6,1)}</defs><path d="M102 104 C96 48 124 30 152 30 C184 30 208 50 200 104 L214 250 Q190 270 172 252 L176 140 L124 140 L128 252 Q110 270 86 250Z" fill="url(#${id}-hr)"/>`,
+         (c,id)=>`<path d="M106 104 C104 60 126 40 154 40 C184 42 200 66 196 104 C190 80 172 64 146 66 C130 70 116 84 106 104Z" fill="url(#${id}-hr)"/><path d="M146 44 C130 56 118 74 112 96 M170 50 Q188 64 192 92" stroke="${c.hl}" stroke-width="3" fill="none" opacity=".55"/>`],
+};
+let CHN=0;
+function charSVG(id,e='neutral',bust){
+  const c=C[id],k=id+(++CHN);
+  return `<svg viewBox="${bust?'50 20 200 260':'0 0 300 640'}" aria-label="${c.name}" role="img"><ellipse cx="150" cy="636" rx="110" ry="10" fill="rgba(0,0,0,.25)"/><g transform="translate(0 8)">${HAIR[id][0](c,k)}</g>${BODY[id](c,k)}<g transform="translate(0 8)">${head(c,e,k)}${HAIR[id][1](c,k)}</g></svg>`;
+}
+
+
+/* ================= BACKGROUNDS ================= */
+function rng(s){return()=>(s=(s*9301+49297)%233280)/233280}
+function skyline(r,y0,lit){
+  let s='';
+  for(let x=-20;x<920;){const w=60+r()*90,h=180+r()*420;s+=`<rect x="${x}" y="${y0-h}" width="${w}" height="${h+40}" fill="#1A0A3A"/>`;
+    for(let wy=y0-h+20;wy<y0-10;wy+=34)for(let wx=x+10;wx<x+w-14;wx+=22)if(r()<lit)s+=`<rect x="${wx}" y="${wy}" width="10" height="14" fill="${r()<.25?'#DDFF2E':'#FFD98A'}" opacity="${.5+r()*.5}"/>`;
+    x+=w+6;}
+  return s;
+}
+const BG={
+  newsroom:(morning)=>{const r=rng(3);return `<svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E52"/><stop offset="1" stop-color="#150630"/></linearGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">${morning?'<stop offset="0" stop-color="#6A3FD0"/><stop offset=".6" stop-color="#FF9BB0"/><stop offset="1" stop-color="#FFD98A"/>':'<stop offset="0" stop-color="#0E0428"/><stop offset="1" stop-color="#3A1475"/>'}</linearGradient>
+  <radialGradient id="lamp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".45"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="900" height="1600" fill="url(#w)"/>
+  <rect x="60" y="230" width="780" height="760" rx="8" fill="url(#s)"/>
+  ${morning?'<circle cx="640" cy="860" r="90" fill="#FFE9A8" opacity=".8"/>':'<circle cx="680" cy="380" r="46" fill="#F2EEFF" opacity=".9"/>'}
+  <g opacity="${morning?.7:1}">${skyline(r,990,morning?.1:.35)}</g>
+  <path d="M60 230 H840 V990 H60Z M450 230 V990 M60 610 H840" fill="none" stroke="#3B1A6E" stroke-width="16"/>
+  <text x="450" y="160" text-anchor="middle" font-family="Roboto Condensed,sans-serif" font-weight="900" font-size="96" fill="#DDFF2E" style="filter:drop-shadow(0 0 14px #DDFF2E)">СИГНАЛ</text>
+  <rect x="0" y="1060" width="900" height="540" fill="#1D0A3C"/>
+  <path d="M0 1060 H900" stroke="#3B1A6E" stroke-width="6"/>
+  <g><rect x="40" y="1110" width="380" height="24" rx="6" fill="#4A2A7A"/><rect x="90" y="960" width="190" height="130" rx="10" fill="#0F0824" stroke="#5A3A8E" stroke-width="6"/><rect x="102" y="972" width="166" height="106" fill="#8EC5FF" opacity=".55"/><rect x="170" y="1090" width="30" height="22" fill="#5A3A8E"/>
+  <rect x="480" y="1110" width="380" height="24" rx="6" fill="#4A2A7A"/><rect x="560" y="960" width="190" height="130" rx="10" fill="#0F0824" stroke="#5A3A8E" stroke-width="6"/><rect x="572" y="972" width="166" height="106" fill="#C79BFF" opacity=".55"/><rect x="640" y="1090" width="30" height="22" fill="#5A3A8E"/>
+  <path d="M330 1110 L350 1010 L380 1010" stroke="#5A3A8E" stroke-width="6" fill="none"/><path d="M370 1000 h40 l-10 22 h-20z" fill="#DDFF2E"/><path d="M360 1022 L300 1110 H480 Z" fill="url(#lamp)"/></g>
+  <rect x="770" y="1000" width="60" height="100" rx="8" fill="#2F6B4A"/><circle cx="800" cy="980" r="40" fill="#3F8A5E"/>
+  </svg>`;},
+  archive:()=>{const r=rng(7);let sh='';
+    for(let i=0;i<3;i++){const x=40+i*290;sh+=`<rect x="${x}" y="300" width="250" height="1000" fill="#2A1A3A"/>`;
+      for(let k=0;k<6;k++){const y=360+k*160;sh+=`<rect x="${x}" y="${y+120}" width="250" height="14" fill="#4A3558"/>`;
+        for(let bx=x+10;bx<x+236;){const w=30+r()*36,h=70+r()*45;sh+=`<rect x="${bx}" y="${y+120-h}" width="${w}" height="${h}" rx="3" fill="${['#7A5C3A','#5A4A6A','#8A6A48','#6A3A4A','#4E5A6E'][Math.floor(r()*5)]}"/><rect x="${bx+6}" y="${y+130-h}" width="${w-12}" height="10" fill="#E8DCC0" opacity=".6"/>`;bx+=w+4;}}}
+    let d='';for(let i=0;i<26;i++)d+=`<circle cx="${r()*900}" cy="${400+r()*1100}" r="${1+r()*2.5}" fill="#FFE9A8" opacity="${.2+r()*.4}"/>`;
+    return `<svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g" cx="50%" cy="22%" r="70%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".5" stop-color="#8A4A2A" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <rect width="900" height="1600" fill="#160A24"/>${sh}<rect width="900" height="1600" fill="url(#g)"/>
+    <path d="M450 0 V300" stroke="#222" stroke-width="4"/><circle cx="450" cy="320" r="22" fill="#FFE9A8" style="filter:drop-shadow(0 0 24px #FFD98A)"/>
+    <g class="dust">${d}</g><rect y="1300" width="900" height="300" fill="#1E1028"/><rect x="250" y="1220" width="400" height="30" rx="6" fill="#5A3A2A"/></svg>`;},
+  server:()=>{const r=rng(11);let s='';
+    for(let i=0;i<4;i++){const x=20+i*225;s+=`<rect x="${x}" y="260" width="200" height="1080" rx="10" fill="#151A33" stroke="#2A3A66" stroke-width="4"/>`;
+      for(let y=290;y<1310;y+=48){s+=`<rect x="${x+14}" y="${y}" width="172" height="38" rx="4" fill="#1E2647"/>`;
+        for(let k=0;k<4;k++)if(r()<.7)s+=`<rect class="blink b${1+Math.floor(r()*3)}" style="animation-delay:-${(r()*3).toFixed(2)}s" x="${x+24+k*14}" y="${y+14}" width="8" height="8" rx="2" fill="${['#DDFF2E','#5EE6FF','#FF5A9E','#7CFF9A'][Math.floor(r()*4)]}"/>`;}}
+    return `<svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0E24"/><stop offset="1" stop-color="#1A0A3A"/></linearGradient><radialGradient id="h" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#5E8BFF" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <rect width="900" height="1600" fill="url(#f)"/>${s}<rect width="900" height="1600" fill="url(#h)"/>
+    <path d="M0 230 H900" stroke="#2A3A66" stroke-width="10"/><path d="M80 230 Q200 200 320 230 M420 230 Q560 190 700 230" stroke="#5B2BB5" stroke-width="8" fill="none"/>
+    <rect y="1340" width="900" height="260" fill="#0E1230"/></svg>`;},
+  press:()=>{const r=rng(5);let b='';
+    for(let y=0;y<1100;y+=40)for(let x=(y/40)%2?-40:0;x<900;x+=80)b+=`<rect x="${x+2}" y="${y+2}" width="76" height="36" fill="${['#4A1E3A','#3E1832','#552444'][Math.floor(r()*3)]}"/>`;
+    return `<svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="m" cx="72%" cy="22%" r="55%"><stop offset="0" stop-color="#C9D6FF" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <rect width="900" height="1600" fill="#24102E"/>${b}
+    <rect x="520" y="160" width="300" height="400" rx="140" fill="#0E1030" stroke="#2A1636" stroke-width="20"/><circle cx="670" cy="300" r="46" fill="#EEF0FF"/><path d="M670 160 V560 M520 380 H820" stroke="#2A1636" stroke-width="14"/>
+    <rect width="900" height="1600" fill="url(#m)"/>
+    <g fill="#120818"><rect x="60" y="760" width="420" height="360" rx="16"/><circle cx="170" cy="760" r="90"/><circle cx="370" cy="760" r="90"/><rect x="100" y="640" width="340" height="40" rx="10"/><rect x="250" y="560" width="40" height="100"/></g>
+    <circle cx="170" cy="760" r="60" fill="#2A1636"/><circle cx="370" cy="760" r="60" fill="#2A1636"/>
+    <rect y="1100" width="900" height="500" fill="#1A0A22"/>
+    <g fill="#E8DCC0" opacity=".85"><ellipse cx="650" cy="1110" rx="70" ry="30"/><rect x="580" y="1010" width="140" height="100"/><ellipse cx="650" cy="1010" rx="70" ry="30" fill="#F6EEDA"/></g>
+    <circle cx="650" cy="1010" r="16" fill="#8A7A5A"/></svg>`;},
+};
+
+/* ================= TASKS (zno.osvita.ua, тег «Прислівник») ================= */
+const T={
+ t1:{src:'Завдання 25',q:'Правильно написано всі прислівники рядка',o:['спідлоба, вдвічі, аніскільки','уранці, день у день, в п’яте','поза торік, як-не-як, на жаль','будь ласка, що ночі, по-перше','з ліва, раз у раз, ледве-ледве'],a:0,
+   why:'Прислівники, утворені з прийменника та іменника, числівника чи прислівника, пишемо разом: спідлоба, вдвічі, вп’яте, позаторік, щоночі, зліва. Тому в рядках Б, В, Г, Д є помилки, а рядок А написано правильно.'},
+ t2:{src:'Завдання 41',q:'Разом треба писати всі слова в рядку',o:['від/тепер, на/далі, що/вівторка','без/вісти, по/перше, аби/куди','по/волі, до/вподоби, на/вмання','зі/споду, по/суті, по/тихеньку'],a:0,
+   why:'Відтепер, надалі, щовівторка пишемо разом. У рядку Б «без вісти» пишемо окремо, а «по-перше» через дефіс. «До вподоби» (В) і «по суті» (Г) — це прийменник з іменником, тому окремо.'},
+ t3:{src:'Завдання 36',q:'Окремо треба писати всі прислівники в рядку',o:['неждано/негадано, раз/у/раз, рано/вранці','сам/на/сам, без/кінця/краю, на/прикінці','до/побачення, кінець/кінцем, на/щастя','хтозна/звідки, усього/на/всього, до/пізна','по/рідному, на/вприсядки, віч/на/віч'],a:2,
+   why:'Окремо пишемо прийменник з іменником, що зберігає своє значення (до побачення, на щастя), і повтор іменника в різних відмінках (кінець кінцем). «Неждано-негадано», «хтозна-звідки», «усього-на-всього», «віч-на-віч», «по-рідному» пишемо через дефіс, а «наприкінці», «допізна», «навприсядки» — разом.'},
+ t4:{src:'Завдання 9',q:'Позначте рядок, у якому прислівники слід писати через дефіс',o:['пліч/о/пліч, з давніх/давен, день/у/день, по/латині','на/гора, коли/не/коли, без кінця/краю, де/небудь','віч/на/віч, по/простому, сам/на/сам, хтозна/коли','ледве/ледве, по/праву, по/друге, як/не/як','більш/менш, раз/по/раз, будь/куди, десь/не/десь'],a:1,
+   why:'Через дефіс пишемо прислівники з частками -небудь, казна-, хтозна-, будь-, повтори й пари синонімів (коли-не-коли, кінця-краю), а також «на-гора». В інших рядках є сполуки, які пишемо окремо: «день у день», «сам на сам», «по праву», «раз по раз».'},
+ t5:{src:'Завдання 4',q:'Помилку в написанні прислівника допущено в рядку',o:['зроду-віку, з давніх-давен, спрадавна','видимо-невидимо, анічичирк, аби-де','як-не-як, в основному, по-чиновницьки','більш-менш, хтозна-коли, довкруги','по-четверте, всього-на-всього, щосереди'],a:1,
+   why:'Прислівники з часткою аби- пишемо разом: абиде, абияк, абикуди. Тому «аби-де» — помилка. Решту написано правильно: «в основному» — окремо, «хтозна-коли» і «всього-на-всього» — через дефіс, «щосереди», «довкруги», «спрадавна» — разом.'},
+ t6:{src:'Завдання 5',q:'Літеру і треба писати на місці пропуску в усіх словах у рядку',o:['адвіч.., по-вовч.., опівноч..','навесн.., трох.., увечер..','уповн.., нагор.., мимовол..','віднин.., трич.., по-київськ..','по-латин.., пішк.., позаоч..'],a:2,
+   why:'Уповні, нагорі, мимоволі — у кінці пишемо і. В інших рядках є слова з и або а: по-вовчи, троха, по-київськи, пішки. Підказка: прислівники з по- на -ськи, -цьки, -зьки та прислівники на -ки (пішки, мовчки) закінчуються на и.'},
+ t7:{src:'Завдання 8',q:'Позначте рядок, у якому всі прислівники пишуться разом',o:['на/похваті, по/ночі, у/розтіч, на/жаль','в/щерть, за/світла, на/виворіт, на/провесні','од/віку, з/переляку, на/відріз, з/гарячу','на/взнак, в/подовж, до/речі, що/духу','с/підлоба, на/двоє, по/змозі, з/надвору'],a:1,
+   why:'Вщерть, засвітла, навиворіт, напровесні пишемо разом. В інших рядках є сполуки, які пишемо окремо: «на жаль», «з переляку», «до речі», «що духу», «по змозі».'},
+ t8:{src:'Завдання 46',q:'Букву и треба писати на місці пропуску в усіх словах рядка',o:['по-сусідськ.., трох.., насторож..','навкруг.., по-людськ.., лежач..','верх.., по-братерськ.., вноч..','пішк.., по-латин.., заввишк..'],a:1,
+   why:'Навкруги, по-людськи, лежачи — у кінці пишемо и. В інших рядках є слова з і: насторожі, вночі, по-латині.'},
+ t9:{src:'Завдання 10',q:'З дефісом треба писати всі прислівники в рядку',o:['по/нашому, в/нічию, ледве/ледве, сяк/так','з/рештою, врешті/решт, хтозна/куди, вряди/годи','мало/помалу, віч/на/віч, десь/інколи, по/латині','десь/то, як/раз, як/небудь, будь/коли','по/двоє, по/друге, по/третє, по/сучасному'],a:2,
+   why:'Мало-помалу, віч-на-віч, десь-інколи, по-латині пишемо через дефіс. В інших рядках є слова, які пишемо разом: внічию (А), зрештою (Б), якраз (Г), або окремо: «по двоє» (Д).'},
+ t10:{src:'Завдання 50',q:'Правильно утворено форму ступенів порівняння прислівників у рядку',o:['широко – ширще','високо – вишче','близько – близче','дорого – дорожче','важко – важкіше'],a:3,
+   why:'Дорого → дорожче: г перед суфіксом -ш- дає жч. Правильні форми інших прислівників: ширше, вище, ближче, важче.'},
+ t11:{src:'Завдання 24',q:'Через дефіс пишуться всі прислівники рядка',o:['віч/на/віч, по/домашньому, будь/де','по/людськи, як/небудь, в/тричі','колись/то, хтозна/куди, як/найбільше','де/не/де, в/цілому, по/четверте','на радість, хоч/не/хоч, далеко/таки'],a:0,
+   why:'Віч-на-віч, по-домашньому, будь-де пишемо через дефіс. «Втричі» (Б) і «якнайбільше» (В) пишемо разом, а «в цілому» (Г) і «на радість» (Д) — окремо.'},
+ t12:{src:'Завдання 15',q:'Разом пишуться всі прислівники в рядку',o:['на/пам’ять, на/жаль, до/купи','на/весну, до/віку, с/підлоба','мимо/волі, на/завжди, в/основному','що/найвище, до/вподоби, без/вісти','до/півночі, на/двоє, на/перекір'],a:4,
+   why:'Допівночі, надвоє, наперекір пишемо разом. В інших рядках є сполуки, які пишемо окремо: «на жаль» (А), «на весну» (Б), «в основному» (В), «до вподоби» і «без вісти» (Г).'},
+};
+const CLUES={t1:'Лист Коректора з підказкою',t2:'Нотатки Ірини про тендер',t3:'Запис камери: чоловік у сірому пальті',t4:'Підшивка 2009 року про «Граніт-Буд»',t5:'Адреса старої друкарні',t6:'Конверт із паперу Олега Степановича',t7:'Журнал входів: акаунт Марти',t8:'Розшифроване листування Марти',t9:'Відеозвернення Ірини',t10:'Код від підвалу друкарні',t11:'Головний доказ у справі «Граніт-Буд»',t12:'Статтю опубліковано без помилок'};
+
+/* ================= SCRIPT ================= */
+const S=(who,emo,text,at)=>({t:'say',who,emo,text,at});
+const N=text=>({t:'nar',text});
+const L=text=>({t:'note',text});
+const SCRIPT=[
+ {t:'chapter',n:1,title:'Лист без підпису',p:'Київ. Грудень. Нічна зміна в редакції онлайн-медіа «Сигнал».'},
+ {t:'bg',v:'newsroom'},
+ N('22:47. Редакція «Сигналу» майже порожня. Лише гудуть сервери й блимає неонова вивіска.'),
+ N('Третій день твого стажування. І перша нічна зміна.'),
+ S('marta','worried','{name}, Ірина тобі сьогодні щось писала?','center'),
+ S('marta','neutral','Вона не виходить на зв’язок з учорашнього вечора. Телефон вимкнений. А Ірина Вольська ніколи не вимикає телефон.'),
+ S('marta','angry','І ще одне. На її столі лежав конверт. На ньому твоє ім’я.'),
+ N('Ти розгортаєш конверт. Усередині — аркуш, надрукований на старій друкарській машинці.'),
+ L('«Ірина в небезпеці. Поліція не допоможе. Ти стажер, на тебе ніхто не подумає. Перевіримо, чи вмієш ти бачити помилки. Лише в одному рядку все написано правильно. Він і підкаже, що робити далі. — Коректор»'),
+ S('marta','surprised','Коректор? Це що, жарт?'),
+ {t:'task',id:'t1',ctx:'Лист Коректора. Знайди єдиний правильний рядок.',
+  ok:[N('Під правильним рядком хтось ледь помітно дописав олівцем: «пароль — у її чернетці».'),S('marta','smile','А ти уважніше, ніж здаєшся. Ноутбук Ірини тут, але він під паролем.')],
+  no:[S('marta','worried','Хм. Не схоже, що це щось підказує.'),N('Ти довго крутиш аркуш у руках, поки не помічаєш дрібний напис олівцем: «пароль — у її чернетці». Час втрачено, але ниточка є.')]},
+ {t:'move',who:'marta',at:'left'},
+ S('dan','smile','Пароль від ноутбука Вольської? Легко. Вона завжди бере пароль із заголовка останньої чернетки. Тільки чернетку хтось… покалічив.','right'),
+ N('На екрані чернетка статті. Слова в рядках розірвані скісними рисками, ніби хтось навмисно їх розбив.'),
+ {t:'task',id:'t2',ctx:'Чернетка Ірини. Пароль — рядок, у якому все пишеться разом.',
+  ok:[S('dan','surprised','Є! «відтепер_надалі». Ми всередині.'),L('Нотатки Ірини: «Тендер на реконструкцію мосту. Перевірити фірму "Граніт-Буд". Не довіряти нікому в редакції».'),S('marta','worried','«Нікому в редакції»? Це вона про нас?')],
+  no:[S('dan','angry','Не підходить. Ще дві спроби — і ноутбук заблокується.'),N('Дан підбирає пароль сам, із третьої спроби. Нотатки відкриваються, але частину вже стерто: «…фірму "Граніт-Буд". Не довіряти…»')]},
+ S('dan','neutral','Гаразд, детективи. Глянемо камери. Коли Ірина вчора виходила з офісу?'),
+ {t:'task',id:'t3',ctx:'Журнал камер розбитий на мітки. Правильна — там, де все пишеться окремо.',
+  ok:[N('Мітка 23:40. Ірина виходить із ліфта. Поруч із нею — високий чоловік у сірому пальті.'),S('dan','surprised','Оце так. Я знаю це пальто.')],
+  no:[N('Ви переглядаєте не ті мітки. Лише за годину Дан натрапляє на кадр: Ірина і хтось у сірому пальті. Запис пошкоджений, обличчя не видно.')]},
+ N('У коридорі рипнули двері. На порозі — чоловік у сірому пальті.'),
+ S('oleg','neutral','Добрий вечір. Ви, мабуть, шукаєте Ірину Вольську.','center'),
+
+ {t:'chapter',n:2,title:'Архів',p:'Під редакцією є підвал, куди давно ніхто не спускався. Майже ніхто.'},
+ S('oleg','neutral','Олег Степанович. Сорок років коректором у цій газеті, ще відтоді, як вона була паперовою.'),
+ S('oleg','worried','Так, учора я був з Іриною. Ні, я не знаю, де вона зараз. І ні, я не скажу, про що ми говорили. Поки що.'),
+ S('marta','angry','Чудово. Найпідозріліша людина в будівлі ще й мовчить. Я дзвоню в поліцію.'),
+ {t:'choice',q:'Марта хоче йти в поліцію. Що робиш?',opts:[
+   {l:'Попросити Марту зачекати й вислухати Олега Степановича',set:'trustOleg',steps:[S('marta','neutral','Як знаєш. Але якщо щось станеться — це на тобі.'),{t:'hide',who:'marta'},S('oleg','smile','Розумний вибір. Ходімо до архіву.')]},
+   {l:'Підтримати Марту й розповісти їй усе, що відомо',set:'toldMarta',steps:[S('marta','smile','Нарешті хтось при здоровому глузді. Пиши мені все, що знайдеш, домовились?'),{t:'hide',who:'marta'},S('oleg','worried','Шкода. Тепер нам доведеться поспішати. Ходімо до архіву.')]},
+ ]},
+ {t:'hide',who:'dan'},
+ {t:'bg',v:'archive'},
+ {t:'move',who:'oleg',at:'center'},
+ N('Архів редакції — підвал, де пахне пилом і старим папером. Олег Степанович відмикає важкі двері своїм ключем.'),
+ S('oleg','neutral','Перш ніж щось показати, я маю переконатися, що ти бачиш слова як слід. Ірина довіряла лише тим, хто не робить помилок.'),
+ {t:'task',id:'t4',ctx:'Перевірка Олега Степановича.',
+  ok:[S('oleg','smile','Добре. Дуже добре.'),N('Він знімає з полиці пожовклу підшивку газети за 2009 рік. На першій шпальті — стаття про ту саму будівельну фірму «Граніт-Буд».')],
+  no:[S('oleg','worried','Ні. Ірина б тут не помилилася.'),N('Він довго вагається, але все ж кладе на стіл стару підшивку: «Граніт-Буд» вигравав тендери ще 2009 року.')]},
+ N('На полях статті хтось червоною ручкою виправив слова. Почерк нервовий, поспішний.'),
+ S('oleg','surprised','Це почерк Ірини. Вона була тут раніше за нас. І в одному рядку навмисно залишила помилку. Знайди її.'),
+ {t:'task',id:'t5',ctx:'Правки Ірини на полях старої статті.',
+  ok:[N('«Аби-де» замість «абиде». Ірина обвела помилку й дописала поруч: «Стара друкарня на Подолі. Там усе почалося».')],
+  no:[N('Ви перевіряєте не той рядок. Лише згодом Олег Степанович помічає ледь видимий напис на звороті: «…друкарня… Поділ…». Половина слів розмита.')]},
+ {t:'if',f:'toldMarta',then:[N('Вібрує телефон. Марта: «Ну що там? Знайшли щось?» Ти пишеш їй про друкарню. Відповідь приходить за секунду: «Ок. Бережи себе».')]},
+ N('Зненацька гасне світло. У темряві — кроки на сходах і стукіт дверей. Коли світло вмикається, на столі лежить новий конверт.'),
+ L('«Не всім у цій будівлі можна довіряти. Наступну підказку отримаєш, коли побачиш, де ховається літера і. — Коректор»'),
+ {t:'task',id:'t6',ctx:'Новий лист Коректора.',
+  ok:[N('«Уповні, нагорі, мимоволі». На звороті конверта — штамп старої друкарні. І такий самий папір лежить у теці Олега Степановича.'),S('oleg','worried','Я все поясню. Але не тут.')],
+  no:[N('Підказку розгадати не вдається. Олег Степанович забирає конверт: «Потім. Нам треба йти».')]},
+
+ {t:'chapter',n:3,title:'Сервер',p:'02:15. Хтось намагається стерти всі сліди Ірини.'},
+ {t:'hide',who:'oleg'},
+ {t:'bg',v:'server'},
+ N('Серверна редакції. Дан не спить уже другу добу, але виглядає задоволеним.'),
+ S('dan','smile','У мене дві новини: погана і дуже погана.','center'),
+ S('dan','angry','Хтось уночі стер усі файли Ірини з сервера. Назви файлів зіпсовані, але відновити можна.'),
+ {t:'task',id:'t7',ctx:'Відновлення назв файлів.',
+  ok:[S('dan','surprised','Готово. А тепер дуже погана новина. Файли видалено з акаунта… Марти.')],
+  no:[S('dan','worried','Частину файлів утрачено назавжди. Але журнал входів зберігся: їх видалили з акаунта Марти.')]},
+ S('dan','neutral','У неї на робочому комп’ютері зашифроване листування. Шифр простий: у всіх рядках помилки, крім одного.'),
+ {t:'task',id:'t8',ctx:'Листування Марти.',
+  ok:[L('«— Вона в друкарні? — Ще ні. Стажер сам приведе їх туди. — Добре. Файли знищ.»'),S('dan','angry','Марта весь цей час працювала на них.')],
+  no:[S('dan','worried','Розшифрувати не вийшло. Лише одне слово: «друкарня». І номер, підписаний «Г-Б».')]},
+ S('dan','surprised','Чекай… На сервері ще один файл. Відео, записане позавчора. Назва — «Для стажера».'),
+ {t:'move',who:'dan',at:'left'},
+ {t:'show',who:'irina',at:'right',video:true},
+ S('irina','worried','Якщо ти це дивишся, значить, мене вже шукають. Не поліція. Інші люди.'),
+ S('irina','neutral','Я ховаюся там, де все почалося. Знайде мене лише той, хто читає уважно. Розшифруй останній рядок.'),
+ {t:'task',id:'t9',ctx:'Відеозвернення Ірини.',
+  ok:[S('irina','smile','«Віч-на-віч». Так ми й поговоримо. І ще: довіряй Коректору. Він знає, що робить.')],
+  no:[N('Запис уривається на півслові. Останній кадр — вивіска старої друкарні у вікні за спиною Ірини.')]},
+ {t:'hide',who:'irina'},
+ {t:'move',who:'dan',at:'center'},
+ {t:'choice',q:'Марта щойно написала: «Ви де? Я хвилююся». Що робиш?',opts:[
+   {l:'Нічого не казати й поводитися так, ніби все гаразд',set:'calm',steps:[S('dan','smile','Правильно. Нехай думає, що ми нічого не знаємо.')]},
+   {l:'Одразу написати Марті, що вам усе відомо',set:'warned',steps:[S('dan','angry','Ну все. Тепер вона знає, що ми знаємо. Біжимо!')]},
+ ]},
+
+ {t:'chapter',n:4,title:'Друкарня',p:'04:30. Поділ. Будівля, яку всі вважали закинутою.'},
+ {t:'hide',who:'dan'},
+ {t:'bg',v:'press'},
+ N('Стара друкарня. Замерзлі вікна, запах фарби, що висохла ще в минулому столітті.'),
+ S('oleg','neutral','Ну що ж. Час пояснити. Коректор — це я.','center'),
+ S('oleg','smile','Ірина попросила мене привести тебе сюди. Ті, хто за нею стежить, читають усі наші повідомлення. Але ніхто з них не помічає помилок.'),
+ {t:'if',f:'trustOleg',then:[S('oleg','smile','І дякую за довіру. Для Ірини це було важливо.')]},
+ N('Двері до підвалу зачинені на старий кодовий замок. Над ним табличка з варіантами.'),
+ {t:'task',id:'t10',ctx:'Кодовий замок на дверях підвалу.',
+  ok:[N('Клац. Замок піддається.')],
+  no:[N('Замок не відмикається. Олег Степанович мовчки дивиться на табличку, а потім дістає з кишені ключ: «Про всяк випадок».')]},
+ {t:'move',who:'oleg',at:'left'},
+ S('irina','smile','{name}. Нарешті. Я знала, що ти дійдеш.','right'),
+ S('irina','worried','У мене всі докази про «Граніт-Буд», але сторінки переплуталися, коли я тікала. Допоможи скласти справу.'),
+ {t:'task',id:'t11',ctx:'Справа Ірини. Шукаємо сторінку з головним доказом.',
+  ok:[S('irina','surprised','Ось вона. Підписи, суми, дати. Тепер вони не відкрутяться.')],
+  no:[S('irina','worried','Не та сторінка… Гаразд, частину доказів доведеться відновлювати потім.')]},
+ {t:'if',f:'warned',then:[N('Згори долинає скрип дверей. Хтось спускається сходами.'),{t:'hide',who:'oleg'},S('marta','angry','Так і знала, що ви тут. Ірино, віддай теку. По-доброму прошу.','left')],
+  else:[N('О 05:10 приходить повідомлення від Марти: «Ви де? Я під’їду». Ірина хитає головою: «Вона вже не встигне».')]},
+ S('irina','neutral','Стаття готова. Лишилося виправити заголовок і натиснути «Опублікувати». Одна помилка — і всі говоритимуть про неграмотність, а не про корупцію.'),
+ {t:'task',id:'t12',ctx:'Заголовок статті перед публікацією.',
+  ok:[N('Ти натискаєш «Опублікувати». За хвилину стаття вже на головній «Сигналу». За п’ять її цитують усі новини країни.')],
+  no:[N('Заголовок виходить із помилкою. Перші коментарі — не про корупцію, а про правопис. Але стаття все-таки в мережі.')]},
+ {t:'ending'},
+];
+const ENDINGS={
+ best:{k:'Фінал 1 з 3',title:'Справу розкрито',bg:['newsroom',true],chars:[['irina','smile','left'],['oleg','smile','right']],
+   lines:[S('irina','smile','«Граніт-Буд» під слідством, Марта дає свідчення. А в тебе, {name}, щойно вийшло найгучніше розслідування року.'),S('oleg','smile','Ірино, здається, у нас з’явився новий коректор.')],
+   p:'Майже всі докази зібрано, а в головному помилок немає. Справу розкрито, винних покарано.'},
+ mid:{k:'Фінал 2 з 3',title:'Майже ідеально',bg:['newsroom',true],chars:[['irina','neutral','center']],
+   lines:[S('irina','neutral','Я в безпеці, стаття вийшла. Але Марта зникла разом із частиною документів. Ця історія ще не скінчилася.')],
+   p:'Ірину знайдено, правду оприлюднено, але частина доказів утрачена. Пройди ще раз, щоб розкрити справу повністю.'},
+ bad:{k:'Фінал 3 з 3',title:'Справу закрито',bg:['newsroom',false],chars:[['dan','worried','center']],
+   lines:[S('dan','worried','Справу закрили «за браком доказів». Ірина жива, але правду ніхто не почув.')],
+   p:'Доказів забракло. Але тепер ти знаєш правила краще — спробуй ще раз.'},
+};
+
+/* ================= ENGINE ================= */
+const $=id=>document.getElementById(id);
+let st,frames,stage,cur=null,typing=null,full='';
+function fresh(name){st={name:name||'Стажер',clues:{},res:{},flags:{}};frames=[{p:[],i:0}];stage={bg:null,chars:{}};}
+function arr(p){let a=SCRIPT;for(const k of p)a=a[k];return a;}
+function save(){try{window.claude?.hot?.snapshot?.(()=>({st,frames,stage}))}catch(e){}}
+function tx(s){return s.replace(/\{name\}/g,st.name);}
+function setBg(v,m){if(stage.bg&&stage.bg[0]===v&&stage.bg[1]===m)return;stage.bg=[v,m];$('bg').innerHTML=BG[v](m);}
+const POS={left:'24%',center:'50%',right:'76%'};
+function drawChars(speaker){
+  const box=$('chars');
+  for(const el of [...box.children])if(!stage.chars[el.dataset.id])el.remove();
+  for(const [id,c] of Object.entries(stage.chars)){
+    let el=box.querySelector(`[data-id="${id}"]`);
+    if(!el){el=document.createElement('div');el.className='ch in';el.dataset.id=id;box.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('in')));}
+    if(el.dataset.emo!==c.emo||el.dataset.v!==String(!!c.video)){el.dataset.v=String(!!c.video);}if(el.dataset.emo!==c.emo||!el.innerHTML){el.innerHTML=charSVG(id,c.emo,c.video);el.dataset.emo=c.emo;}
+    el.style.left=POS[c.at||'center'];
+    el.classList.toggle('video',!!c.video);
+    el.classList.toggle('dim',!!speaker&&speaker!==id);
+  }
+}
+function hud(){$('clueN').textContent=Object.keys(st.clues).length;}
+function typeOut(s){
+  full=s;const el=$('text');clearInterval(typing);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=s;typing=null;return;}
+  let i=0;el.textContent='';typing=setInterval(()=>{i+=2;el.textContent=s.slice(0,i);if(i>=s.length){clearInterval(typing);typing=null;}},16);
+}
+function showLine(kind,name,text){
+  $('panel').hidden=true;const b=$('box');b.hidden=false;
+  b.className=kind;$('name').textContent=name||'';typeOut(tx(text));
+}
+function advance(){
+  if(typing){clearInterval(typing);typing=null;$('text').textContent=full;return;}
+  next();
+}
+function next(){
+  while(true){
+    const f=frames[frames.length-1];
+    if(!f){return;}
+    const a=arr(f.p);
+    if(f.i>=a.length){frames.pop();continue;}
+    const s=a[f.i];f.i++;cur=s;save();
+    if(run(s,f))return;
+  }
+}
+function run(s,f){
+  const here=f.p.concat([f.i-1]);
+  switch(s.t){
+    case 'bg':setBg(s.v);return false;
+    case 'show':stage.chars[s.who]={emo:s.emo||'neutral',at:s.at||'center',video:!!s.video};drawChars();return false;
+    case 'hide':delete stage.chars[s.who];drawChars();return false;
+    case 'move':if(stage.chars[s.who])stage.chars[s.who].at=s.at;drawChars();return false;
+    case 'say':{const c=stage.chars[s.who]||(stage.chars[s.who]={at:s.at||'center'});if(s.at)c.at=s.at;c.emo=s.emo||'neutral';drawChars(s.who);showLine('',C[s.who].name,s.text);return true;}
+    case 'nar':drawChars(null);showLine('nar','',s.text);return true;
+    case 'note':drawChars(null);showLine('paper','Лист',s.text);return true;
+    case 'chapter':$('box').hidden=true;$('panel').hidden=true;$('chN').textContent='РОЗДІЛ '+s.n;$('chT').textContent=s.title;$('chP').textContent=s.p;$('chap').textContent='Розділ '+s.n+' · '+s.title;$('chapCard').hidden=false;$('chapCard').focus();return true;
+    case 'if':{const ok=!!st.flags[s.f];const key=ok?'then':'else';if(s[key])frames.push({p:here.concat([key]),i:0});return false;}
+    case 'choice':return choice(s,here);
+    case 'task':return task(s,here);
+    case 'ending':ending();return true;
+  }
+  return false;
+}
+function choice(s,here){
+  $('box').hidden=true;const p=$('panel');p.hidden=false;
+  p.innerHTML=`<div class="choiceQ">${s.q}</div>`+s.opts.map((o,j)=>`<button class="opt story" data-j="${j}"><span class="l">${j+1}</span><span>${o.l}</span></button>`).join('');
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,o=s.opts[j];st.flags[o.set]=1;p.hidden=true;frames.push({p:here.concat(['opts',j,'steps']),i:0});next();});
+  return true;
+}
+const LET='АБВГД';
+function task(s,here){
+  const q=T[s.id];drawChars(null);
+  $('box').hidden=true;const p=$('panel');p.hidden=false;p.scrollTop=0;
+  p.innerHTML=`<div class="qcard"><span class="src">Доказ ${Object.keys(T).indexOf(s.id)+1}/12 · ${q.src}</span><p class="ctx">${s.ctx}</p><p class="q">${q.q}</p></div>`+
+    q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('');
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(s,here,+b.dataset.j));
+  return true;
+}
+function answer(s,here,j){
+  const q=T[s.id],ok=j===q.a;st.res[s.id]=ok;if(ok)st.clues[s.id]=1;hud();
+  $('panel').hidden=true;
+  $('card').className='card '+(ok?'good':'bad');
+  $('card').innerHTML=`<span class="tag">${ok?'Правильно':'Не зовсім'}</span><h3>${ok?'Доказ знайдено':'Слід загублено'}</h3>
+   <div class="ans"><small>Правильна відповідь</small>${LET[q.a]} — ${q.o[q.a]}</div>
+   ${ok?'':`<div class="ans" style="background:#FFF0F4"><small>Твоя відповідь</small>${LET[j]} — ${q.o[j]}</div>`}
+   <p>${q.why}</p>${ok?`<div class="clue">🔍 ${CLUES[s.id]}</div>`:''}
+   <button class="btn" id="cardNext">Далі</button>`;
+  $('cardOv').hidden=false;
+  $('cardNext').onclick=()=>{$('cardOv').hidden=true;frames.push({p:here.concat([ok?'ok':'no']),i:0});next();};
+  $('cardNext').focus();save();
+}
+function ending(){
+  const n=Object.keys(st.clues).length;
+  let k=n>=10?'best':n>=6?'mid':'bad';
+  if(k==='best'&&st.flags.warned&&n<11)k='mid';
+  const E=ENDINGS[k];
+  setBg(...E.bg);stage.chars={};E.chars.forEach(([id,emo,at])=>stage.chars[id]={emo,at});drawChars();
+  $('box').hidden=true;$('panel').hidden=true;$('hud').hidden=true;
+  const ok=Object.values(st.res).filter(Boolean).length;
+  const e=$('end');e.hidden=false;
+  e.innerHTML=`<div class="kick">${E.k}</div><h2>${E.title}</h2>
+   ${E.lines.map(l=>`<p><b style="color:var(--lime)">${C[l.who].name}:</b> ${tx(l.text)}</p>`).join('')}
+   <p>${E.p}</p>
+   <div class="score"><div><b>${n}/12</b><span>доказів</span></div><div><b>${Math.round(ok/12*100)}%</b><span>правильних відповідей</span></div></div>
+   <ul id="endList">${Object.keys(T).map((id,i)=>`<li><span>${i+1}. ${CLUES[id]}</span><b>${st.res[id]?'✅':'❌'}</b></li>`).join('')}</ul>
+   <p style="margin-top:14px">Напиши свій результат у коментарях: скільки доказів тобі вдалося зібрати?</p>
+   <button class="btn lime" id="again">Пройти ще раз</button>`;
+  $('again').onclick=()=>{e.hidden=true;$('chars').innerHTML='';startGame(st.name);};
+  save();
+}
+function startGame(name){
+  fresh(name);$('start').hidden=true;$('hud').hidden=false;hud();$('chars').innerHTML='';next();
+}
+function restore(d){
+  st=d.st;frames=d.frames;stage=d.stage;
+  $('start').hidden=true;$('hud').hidden=false;hud();
+  const bg=stage.bg;stage.bg=null;if(bg)setBg(bg[0],bg[1]);drawChars();
+  const f=frames[frames.length-1];if(f)f.i=Math.max(0,f.i-1);next();
+}
+/* notebook */
+$('clueBtn').onclick=()=>{$('noteList').innerHTML=Object.keys(T).map((id,i)=>st.clues[id]?`<li>🔍 ${CLUES[id]}</li>`:`<li class="miss">${i+1}. ${st.res[id]===false?'Доказ утрачено':'Ще не знайдено'}</li>`).join('');$('notesOv').hidden=false;};
+$('noteClose').onclick=()=>$('notesOv').hidden=true;
+$('box').onclick=advance;
+$('box').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance();}};
+const closeChap=()=>{$('chapCard').hidden=true;next();};
+$('chapCard').onclick=closeChap;
+$('chapCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();closeChap();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!$('box').hidden&&$('panel').hidden&&$('cardOv').hidden)advance();});
+$('go').onclick=()=>startGame($('pname').value.trim());
+$('pname').onkeydown=e=>{if(e.key==='Enter')startGame($('pname').value.trim());};
+/* start screen art */
+fresh('');setBg('newsroom');$('startArt').innerHTML=charSVG('dan','smile')+charSVG('oleg','neutral')+charSVG('marta','angry');
+const boot=d=>{if(d&&d.st&&d.frames)restore(d);};
+try{window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);}catch(e){}
+}
+</script>
+</body>
+</html>
